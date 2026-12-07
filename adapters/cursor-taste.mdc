@@ -1,0 +1,11 @@
+---
+description: Mandatory owner UI, UX, motion, visual craft, and Taste Update Proposal rules from TASTE.md.
+globs:
+alwaysApply: true
+---
+
+Before planning, generating, or editing any UI, UX, CSS, layout, motion, copy, or showcase visual:
+
+1. Read `TASTE.md` in the workspace root (or `~/.taste/TASTE.md` if installed globally) in full.
+2. Enforce Sections 0 to 5 of `TASTE.md` across every route, component, drawer, and theme.
+3. If the owner states a durable new UI/UX preference missing from `TASTE.md`, finish the task first and append a **`Taste Update Proposal`** (Proposed Rule, Why, Yes/No confirmation ask). Never edit `TASTE.md` silently.
