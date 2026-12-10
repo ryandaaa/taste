@@ -36,15 +36,21 @@ Canonical source of truth across all coding agents and repositories.
 - **Zero decorative page subtitles:** Omit generic `.page-subtitle` / explanatory taglines under page `<h1>` titles on workspace views. Let headings and real actions carry the hierarchy.
 - **Minimal cards:** Keep regional, status, and metric cards stripped to high-signal values and direct actions. Remove decorative dividers, filler captions, and visual clutter.
 - **Real utility over stat padding:** Prefer active interactive utilities (e.g., an inline **Live Payload Probe** console/sender) over passive stat cards that merely occupy grid slots.
+- **Terse copy and headlines:** One short claim plus one proof or action per block, and hero headlines at roughly 40 characters or less that stand alone without a subtitle. Cut filler words instead of writing a paragraph that explains the mechanism behind a control.
+- **Eyebrows and subtitles deleted by default:** An eyebrow or subtitle survives only when removing it would lose decision-critical information that exists nowhere else on the screen, or when its position is required by the control it explains (for example, a form field hint).
+- **No box-in-box stacking:** At most two bordered surface layers on screen. Separate with spacing, hairline dividers, and tint steps instead of nested bordered cards. Reserve bordered boxes for functional objects (app windows, inputs, dialogs, tables).
 
 ---
 
 ## 3. Surfaces, Borders, Controls & Typography
 
+- **Full monochrome palette:** Default to neutral cool grey-white surfaces, never warm cream or paper tones. Ink is the only accent; semantic colors (red, green) appear only inside feedback states such as errors and success panels.
 - **Subtle hairline borders only:** Never use heavy, stark black (`pekat`) border strokes in light mode on cards, inputs, search fields, popovers, drawers, or action controls. Keep borders delicate hairline weight, and remove borders completely on lightweight icon triggers (e.g., topbar notification bell) where spacing already frames the control.
 - **Borderless icon-only repeating actions ("no kotak"):** Repeating action controls inside table rows or stacked lists (`View`, `Inspect`, `Payload`, `Copy`, `Revoke`) MUST render as borderless, backgroundless icon-only buttons (`transparent` fill, zero border, crisp `15px` stroke icons, `min-inline-size: 28px`, subtle hover background tint, semantic danger hover tint, unique `aria-label` + `title`). Reserve bordered/filled text buttons strictly for primary standalone CTAs.
 - **Full-width toolbar search:** Make workspace and table search inputs expand full width (`flex: 1`) alongside compact aligned filters, rather than cramped fixed-width search fields.
+- **Inset select chevrons:** Give selects at least 40px inline-end padding, or a custom chevron inset about 14px from the right edge. A chevron never sits flush against the border, in either theme.
 - **Custom CSS scrollbars:** Always style scrollable workspace panes and overflow regions with slim, theme-aware custom CSS scrollbars (`scrollbar-width: thin` + `::-webkit-scrollbar` ~6px), never raw OS browser defaults.
+- **No serif type:** Do not use serif display type. Default face is Onest for headlines, body text, and UI chrome.
 - **Real human avatar placeholders:** For profile/account circles, use real photographic human portraits (`object-fit: cover`), never generic gradient initials or abstract avatar blobs when a real person's workspace is represented.
 - **Ergonomic workspace chrome:** On multi-column operational consoles:
   - Support resizable left navigation sidebars (`pointer` drag handle + double-click reset + keyboard support + persisted width).
