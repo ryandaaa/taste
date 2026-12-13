@@ -49,6 +49,7 @@ Canonical source of truth across all coding agents and repositories.
 - **Terse copy and headlines:** One short claim plus one proof or action per block, and hero headlines at roughly 40 characters or less that stand alone without a subtitle. Cut filler words instead of writing a paragraph that explains the mechanism behind a control.
 - **Eyebrows and subtitles deleted by default:** An eyebrow or subtitle survives only when removing it would lose decision-critical information that exists nowhere else on the screen, or when its position is required by the control it explains (for example, a form field hint).
 - **No box-in-box stacking:** At most two bordered surface layers on screen. Separate with spacing, hairline dividers, and tint steps instead of nested bordered cards. Reserve bordered boxes for functional objects (app windows, inputs, dialogs, tables).
+- **Intentional endings.** Treat the footer as the final composition of a landing page. Consider oversized brand typography, meaningful navigation, and restrained brand interactions. Avoid filler links and generic multi-column sitemap templates.
 
 ---
 
@@ -56,6 +57,8 @@ Canonical source of truth across all coding agents and repositories.
 
 - **Interface icons.** Use SVG icons with consistent stroke weight, optical size, and alignment. Avoid keyboard symbols and Unicode arrows as control icons. Give icon-only controls accessible names and hide decorative SVGs from assistive technology.
 - **Expressive palette.** Start with the same cool neutrals. Allow a restrained accent for product imagery, atmospheric lighting, or depth. Tune luminance separately in light and dark themes so text and actions remain the focal point.
+- **Quiet interface chrome.** Keep navigation, scrollbars, and utility controls visually subordinate to expressive content. Prefer compact branding, neutral controls, and subtle grey scrollbars. Reserve strong accent colors for meaningful focal points.
+- **Material-inspired backgrounds.** Derive subtle background textures from the product's physical or digital context. Examples include drafting grids, paper grain, canvas texture, and soft material lighting. Reduce contrast behind typography.
 
 - **Operational palette:** Default to neutral cool grey-white surfaces, never warm cream or paper tones. Ink is the only accent; semantic colors (red, green) appear only inside feedback states such as errors and success panels.
 - **Subtle hairline borders only:** Never use heavy, stark black (`pekat`) border strokes in light mode on cards, inputs, search fields, popovers, drawers, or action controls. Keep borders delicate hairline weight, and remove borders completely on lightweight icon triggers (e.g., topbar notification bell) where spacing already frames the control.
@@ -64,6 +67,7 @@ Canonical source of truth across all coding agents and repositories.
 - **Inset select chevrons:** Give selects at least 40px inline-end padding, or a custom chevron inset about 14px from the right edge. A chevron never sits flush against the border, in either theme.
 - **Custom CSS scrollbars:** Always style scrollable workspace panes and overflow regions with slim, theme-aware custom CSS scrollbars (`scrollbar-width: thin` + `::-webkit-scrollbar` ~6px), never raw OS browser defaults.
 - **No serif type:** Do not use serif display type. Default face is Onest for headlines, body text, and UI chrome.
+- **Expressive typography.** Allow personality-driven sans-serif typefaces such as Urbanist, Satoshi, or similar geometric families on expressive surfaces. Tune optical spacing, weight, and line height for each display size. Prefer locally hosted variable fonts when licensing permits.
 - **Real human avatar placeholders:** For profile/account circles, use real photographic human portraits (`object-fit: cover`), never generic gradient initials or abstract avatar blobs when a real person's workspace is represented.
 - **Ergonomic workspace chrome:** On multi-column operational consoles:
   - Support resizable left navigation sidebars (`pointer` drag handle + double-click reset + keyboard support + persisted width).
@@ -86,6 +90,9 @@ Canonical source of truth across all coding agents and repositories.
 - **Stable scrolling.** Keep native wheel, trackpad, touch, and keyboard scrolling. Prefer CSS sticky positioning for pinned content. Smooth visual effects independently of scroll position. Never counteract scrolling with per-event layout corrections.
 - **Flicker-free reveals.** Leave initially visible content in place. Prepare only offscreen elements for entrance animation before they reach the viewport. Reveal once and keep content readable if motion is disabled or scripts fail.
 - **Soft transitions.** Prefer continuous opacity and focus changes when revealing a surface in place. Use a hard geometric mask only when the shape communicates something specific.
+- **Signature interaction.** Give expressive experiences one memorable interaction derived from the product, headline, or brand identity. Let motion reinforce meaning through the element itself. Keep surrounding interactions quieter.
+- **Spatial continuity.** Preserve visual identity and spatial relationships across transitions. When an element exists in consecutive scenes, animate its journey between positions, scales, and states instead of unnecessarily replacing it.
+- **Interruptible motion.** Expressive transitions must remain smooth when interrupted, reversed, or triggered repeatedly. Continue from the current rendered state. Avoid abrupt resets, animation queues, and delayed interaction locks.
 - **One-time introductions.** Include an intro only when it serves the experience. Provide a clear, keyboard-accessible way to proceed. Once dismissed, release its scroll space without a jump. Scrolling up or using Back to top must return to the main content for the rest of that page load.
 - **Atmospheric backgrounds.** Keep motion and contrast low enough that the foreground stays legible throughout the animation. Reduce background intensity behind content compared with a standalone introduction.
 
@@ -99,3 +106,4 @@ Canonical source of truth across all coding agents and repositories.
 - **Real context framing:** When asked for social-media-ready UI mockups, prefer realistic **"looking at a laptop in front of you on a real desk"** hardware/workspace framing (clean wood/architectural desk, grounded contact shadows, legible perspective) or crisp non-generic editorial frames.
 - **No AI-garbled screenshots:** Always composite true pixel-accurate high-DPI (`2x` Retina) renders of the live UI inside laptop/device screens rather than letting image generation hallucinate illegible UI typography.
 - **Avoid cliché launch graphics:** Avoid decorative rainbow or purple glow orbs, tilted floating sticker badges, or marketing buzzword overlays.
+- **Social preview readiness.** Include project-specific Open Graph and Twitter Card metadata for published landing pages. Prepare distinct, brand-consistent preview concepts for selection when appropriate. Verify that preview assets are publicly accessible.
