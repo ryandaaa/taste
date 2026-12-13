@@ -32,6 +32,16 @@ Canonical source of truth across all coding agents and repositories.
 
 ## 2. Information Architecture & Anti-Slop
 
+**Every element earns its place.** Start with an empty screen. Add visible UI only when removing it would cost the user essential information, a meaningful action, or orientation. Keep accessibility cues, keyboard focus, and necessary feedback intact.
+
+### Choose the mode by surface
+
+- **Operational UI** covers dashboards, editors, forms, and other working surfaces. Keep content stable, actions discoverable, and feedback immediate. Use monochrome surfaces and reserve color for meaningful states.
+- **Expressive UI** covers landing pages, product introductions, and visual showcases. Create visual richness through type, composition, depth, materials, light, and purposeful motion. Leave unnecessary controls and explanatory copy out.
+- **Mixed surfaces** use the mode that fits each region. A marketing hero may animate while the embedded product demo responds instantly to filters and selections.
+
+### Content and structure
+
 - **Zero ornamental metadata:** Remove fake, decorative, or redundant micro-labels that add zero decision value (e.g., meaningless `Last 30 days` card kickers, duplicate `Edge p50` corner labels when latency is already displayed, or filler status pills).
 - **Zero decorative page subtitles:** Omit generic `.page-subtitle` / explanatory taglines under page `<h1>` titles on workspace views. Let headings and real actions carry the hierarchy.
 - **Minimal cards:** Keep regional, status, and metric cards stripped to high-signal values and direct actions. Remove decorative dividers, filler captions, and visual clutter.
@@ -44,7 +54,10 @@ Canonical source of truth across all coding agents and repositories.
 
 ## 3. Surfaces, Borders, Controls & Typography
 
-- **Full monochrome palette:** Default to neutral cool grey-white surfaces, never warm cream or paper tones. Ink is the only accent; semantic colors (red, green) appear only inside feedback states such as errors and success panels.
+- **Interface icons.** Use SVG icons with consistent stroke weight, optical size, and alignment. Avoid keyboard symbols and Unicode arrows as control icons. Give icon-only controls accessible names and hide decorative SVGs from assistive technology.
+- **Expressive palette.** Start with the same cool neutrals. Allow a restrained accent for product imagery, atmospheric lighting, or depth. Tune luminance separately in light and dark themes so text and actions remain the focal point.
+
+- **Operational palette:** Default to neutral cool grey-white surfaces, never warm cream or paper tones. Ink is the only accent; semantic colors (red, green) appear only inside feedback states such as errors and success panels.
 - **Subtle hairline borders only:** Never use heavy, stark black (`pekat`) border strokes in light mode on cards, inputs, search fields, popovers, drawers, or action controls. Keep borders delicate hairline weight, and remove borders completely on lightweight icon triggers (e.g., topbar notification bell) where spacing already frames the control.
 - **Borderless icon-only repeating actions ("no kotak"):** Repeating action controls inside table rows or stacked lists (`View`, `Inspect`, `Payload`, `Copy`, `Revoke`) MUST render as borderless, backgroundless icon-only buttons (`transparent` fill, zero border, crisp `15px` stroke icons, `min-inline-size: 28px`, subtle hover background tint, semantic danger hover tint, unique `aria-label` + `title`). Reserve bordered/filled text buttons strictly for primary standalone CTAs.
 - **Full-width toolbar search:** Make workspace and table search inputs expand full width (`flex: 1`) alongside compact aligned filters, rather than cramped fixed-width search fields.
@@ -61,15 +74,28 @@ Canonical source of truth across all coding agents and repositories.
 
 ## 4. Motion & Interaction Timing
 
-- **Instant route & content swaps ("patah `0ms`"):** SPA navigation between pages and swapping table rows/panel contents on filter or tab click MUST happen at `0ms` instant ("patah"). Perceived speed beats decorative page fades.
+- **Instant operational route & content swaps ("patah `0ms`"):** SPA navigation between pages and swapping table rows/panel contents on filter or tab click MUST happen at `0ms` instant ("patah"). Perceived speed beats decorative page fades.
 - **Targeted transition on active tab chrome only:** For tabbed filters/views, smoothly animate ONLY the active indicator underline and label ink color (`~150-180ms` ease-out glide). Keep underlying tab panel content swaps `0ms` instant.
 - **Toast animations & visible countdown timer:** Action feedback toasts should enter cleanly with motion and render a live shrinking timer/slider bar before auto-dismissing so users see remaining time cleanly.
 - **Zero overlay close flicker:** Top-layer drawers, side panels, and modals (`<dialog>`) must keep structural layout properties (`position`, `flex-direction`, `inset`, `width`, `height`) persistent across closing animations so they never snap, collapse, or flicker mid-close.
 
 ---
 
+### Expressive motion
+
+- **Stable scrolling.** Keep native wheel, trackpad, touch, and keyboard scrolling. Prefer CSS sticky positioning for pinned content. Smooth visual effects independently of scroll position. Never counteract scrolling with per-event layout corrections.
+- **Flicker-free reveals.** Leave initially visible content in place. Prepare only offscreen elements for entrance animation before they reach the viewport. Reveal once and keep content readable if motion is disabled or scripts fail.
+- **Soft transitions.** Prefer continuous opacity and focus changes when revealing a surface in place. Use a hard geometric mask only when the shape communicates something specific.
+- **One-time introductions.** Include an intro only when it serves the experience. Provide a clear, keyboard-accessible way to proceed. Once dismissed, release its scroll space without a jump. Scrolling up or using Back to top must return to the main content for the rest of that page load.
+- **Atmospheric backgrounds.** Keep motion and contrast low enough that the foreground stays legible throughout the animation. Reduce background intensity behind content compared with a standalone introduction.
+
+### Performance and accessibility across modes
+
+- Choose the simplest implementation that delivers the intended effect. Avoid unnecessary runtime dependencies, pause continuous animation offscreen or in hidden tabs, and provide a static fallback for unavailable graphics features.
+- Respect `prefers-reduced-motion`. Remove nonessential motion and keep every action and destination available. Check slow wheel steps, rapid reversals, keyboard navigation, and both themes when reviewing scroll effects.
+
 ## 5. Product Showcase & Social Mockups
 
 - **Real context framing:** When asked for social-media-ready UI mockups, prefer realistic **"looking at a laptop in front of you on a real desk"** hardware/workspace framing (clean wood/architectural desk, grounded contact shadows, legible perspective) or crisp non-generic editorial frames.
 - **No AI-garbled screenshots:** Always composite true pixel-accurate high-DPI (`2x` Retina) renders of the live UI inside laptop/device screens rather than letting image generation hallucinate illegible UI typography.
-- **Avoid cliché launch graphics:** Zero rainbow/purple glow orbs, tilted floating sticker badges, or marketing buzzword overlays.
+- **Avoid cliché launch graphics:** Avoid decorative rainbow or purple glow orbs, tilted floating sticker badges, or marketing buzzword overlays.
